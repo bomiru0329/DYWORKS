@@ -279,52 +279,24 @@
     <label>이 항목은 비워 두세요 <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
   </div>
 
+  <input type="hidden" name="type" value="가맹 문의">
+
   <div class="form__row form__row--2">
-    <div class="field">
-      <label for="brand-form-type">문의 유형</label>
-      <select class="select" id="brand-form-type" name="type">
-            <option value="상주오피스 입주 문의">상주오피스 입주 문의</option>
-            <option value="비상주오피스 신청">비상주오피스 신청</option>
-            <option value="회의실·공간 대관 문의">회의실·공간 대관 문의</option>
-            <option value="일일 이용권 문의">일일 이용권 문의</option>
-            <option value="가맹 문의">가맹 문의</option>
-            <option value="일반 문의">일반 문의</option>
-      </select>
-    </div>
     <div class="field">
       <label for="brand-form-name">성함 <span class="field__req">*</span></label>
       <input class="input" id="brand-form-name" name="name" type="text" autocomplete="name" placeholder="홍길동" required>
       <span class="field__error">성함을 입력해 주세요.</span>
     </div>
-  </div>
-
-  <div class="form__row form__row--2">
     <div class="field">
       <label for="brand-form-phone">연락처 <span class="field__req">*</span></label>
       <input class="input" id="brand-form-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required>
       <span class="field__error">연락 가능한 전화번호를 정확히 입력해 주세요.</span>
     </div>
-    <div class="field">
-      <label for="brand-form-email">이메일</label>
-      <input class="input" id="brand-form-email" name="email" type="email" autocomplete="email" placeholder="name@example.com">
-      <span class="field__error">이메일 형식을 확인해 주세요.</span>
-    </div>
-  </div>
-
-  <div class="form__row form__row--2">
-    <div class="field">
-      <label for="brand-form-company">회사·상호</label>
-      <input class="input" id="brand-form-company" name="company" type="text" autocomplete="organization" placeholder="선택 입력">
-    </div>
-    <div class="field">
-      <label for="brand-form-period">희망 이용 시기</label>
-      <input class="input" id="brand-form-period" name="period" type="text" placeholder="예: 2026년 1월부터">
-    </div>
   </div>
 
   <div class="field">
     <label for="brand-form-message">문의 내용 <span class="field__req">*</span></label>
-    <textarea class="textarea" id="brand-form-message" name="message" placeholder="필요하신 공간과 인원, 궁금하신 점을 편하게 적어 주세요." required></textarea>
+    <textarea class="textarea" id="brand-form-message" name="message" rows="4" placeholder="희망 지역, 공간 규모, 궁금하신 점을 편하게 적어 주세요." required></textarea>
     <span class="field__error">문의 내용을 입력해 주세요.</span>
   </div>
 
