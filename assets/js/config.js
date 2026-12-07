@@ -31,7 +31,7 @@ window.DYWORKS_CONFIG = {
   links: {
     // ★ 카카오톡 채널 주소. 예: "https://pf.kakao.com/_xxxxxxxx"
     //   비어 있으면 자동으로 아래 네이버 톡톡으로 연결됩니다.
-    kakaoChannel: "https://pf.kakao.com/_zvUmX",
+    kakaoChannel: "https://pf.kakao.com/_zvUmX/chat",
     naverTalk: "http://talk.naver.com/W1AHBNW",   // 지금 쓰시는 네이버 톡톡
 
     blog: "https://blog.naver.com/dyworks0658",
