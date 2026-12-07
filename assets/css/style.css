@@ -475,7 +475,14 @@ ul, ol { padding: 0; list-style: none; }
 .grid--2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .grid--3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
 .grid--4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.grid--5 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
 @media (min-width: 900px) { .grid { gap: 22px; } }
+@media (min-width: 1020px) {
+  .grid--5 { grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .grid--5 .card { padding: 24px 18px; }
+  .grid--5 .card__title { font-size: 1rem; }
+  .grid--5 .card__text { font-size: 13.5px; line-height: 1.65; }
+}
 
 .card {
   background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
