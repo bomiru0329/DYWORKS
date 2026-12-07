@@ -462,6 +462,17 @@
     });
 
     window.DYWORKS_OPEN_FORM = open;
+
+    /* ?apply=1 또는 #apply 로 접속 시 비상주 신청 모달 자동 오픈 */
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var applyParam = params.get("apply");
+      if (applyParam === "1" || applyParam === "bisangju" || window.location.hash === "#apply") {
+        open("비상주오피스 신청");
+      } else if (applyParam === "inquiry") {
+        open("상주오피스 입주 문의");
+      }
+    } catch (err) {}
   }
 
   function paymentUrl() {
