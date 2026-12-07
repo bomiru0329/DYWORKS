@@ -834,15 +834,20 @@ ul, ol { padding: 0; list-style: none; }
 @media (min-width: 900px) { .fab { right: 26px; bottom: 26px; gap: 12px; } }
 
 .fab__list {
-  display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+  display: none; flex-direction: column; align-items: flex-end; gap: 10px;
   transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+}
+.fab.is-open .fab__list { display: flex; }
+@media (hover: hover) {
+  .fab:hover .fab__list { display: flex; }
+  .fab:hover .fab__item { opacity: 1; transform: none; pointer-events: auto; }
 }
 .fab__item {
   display: flex; align-items: center; gap: 10px;
   opacity: 0; transform: translateY(10px) scale(0.9); pointer-events: none;
   transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
 }
-.fab.is-open .fab__item, .fab:hover .fab__item { opacity: 1; transform: none; pointer-events: auto; }
+.fab.is-open .fab__item { opacity: 1; transform: none; pointer-events: auto; }
 .fab__item .fab__label {
   background: #fff; color: var(--ink); font-size: 12.5px; font-weight: 600;
   padding: 7px 12px; border-radius: 999px; box-shadow: var(--shadow-1);
@@ -862,7 +867,7 @@ ul, ol { padding: 0; list-style: none; }
 .fab__btn--top:hover svg { transform: translateY(-3px); }
 
 .fab__toggle {
-  width: 58px; height: 58px; border-radius: 50%; border: 0; cursor: pointer;
+  width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer;
   background: var(--brand); color: #fff; display: grid; place-items: center;
   box-shadow: 0 14px 34px rgba(0, 168, 133, 0.42);
   transition: transform 0.35s var(--ease), background 0.3s;
