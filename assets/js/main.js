@@ -483,12 +483,18 @@
     if (!form) return;
     form.reset();
     form.hidden = false;
+    var btn = $('button[type="submit"]', form);
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = btn.getAttribute("data-label") || "보내기";
+    }
     var result = form.parentNode.querySelector(".form-result");
     if (result) result.classList.remove("is-visible");
     $$(".field.has-error", form).forEach(function (f) { f.classList.remove("has-error"); });
     $$(".field--group.has-error", form).forEach(function (f) { f.classList.remove("has-error"); });
     $$(".consent", form).forEach(function (c) { c.style.color = ""; });
     $$("[aria-invalid]", form).forEach(function (f) { f.removeAttribute("aria-invalid"); });
+    $$("[data-file-error]", form).forEach(function (e) { e.style.display = ""; });
     var st = $(".form__status", form);
     if (st) { st.textContent = ""; st.className = "form__status"; }
     var fileInput = $('input[type="file"]', form);
@@ -685,6 +691,10 @@
   /* ---------------- 제출 ---------------- */
   function initForms() {
     $$(".js-form").forEach(function (form) {
+      var submitBtn = $('button[type="submit"]', form);
+      if (submitBtn && !submitBtn.getAttribute("data-label")) {
+        submitBtn.setAttribute("data-label", submitBtn.textContent.trim());
+      }
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         if (!validate(form)) return;
