@@ -746,7 +746,7 @@
 
   /* --- (1) 입주·공간·일반 문의 → 구글 폼 --- */
   function buildGoogleBody(form) {
-    var fd = new FormData();
+    var fd = new URLSearchParams();
     var type = (val(form, "inquiryType") || "일반 문의");
 
     /* 한 줄 입력 */
@@ -805,6 +805,9 @@
       fd.append("entry." + entry, lines.join("\n"));
     }
 
+    fd.append("fvv", "1");
+    fd.append("pageHistory", "0");
+
     return fd;
   }
 
@@ -816,7 +819,12 @@
     if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = "전송 중…"; }
     if (status) { status.textContent = ""; status.className = "form__status"; }
 
-    fetch(inquiryAction(), { method: "POST", mode: "no-cors", body: fd })
+    fetch(inquiryAction(), {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+      body: fd.toString()
+    })
       .then(function () {
         showSuccess(form, {
           name: val(form, "repName"),
