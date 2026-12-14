@@ -435,12 +435,14 @@
     <p class="form__section-title">연락처 정보</p>
     <div class="form__row form__row--2">
       <div class="field">
-        <label for="modal-biz">사업자 명 <span class="field__hint">선택</span></label>
-        <input class="input" id="modal-biz" name="bizName" type="text" autocomplete="organization" data-entry="1137351625" placeholder="상호 · 회사명">
+        <label for="modal-biz">사업자 명(업체명) <span class="field__req">*</span></label>
+        <input class="input" id="modal-biz" name="bizName" type="text" autocomplete="organization" data-entry="1137351625" placeholder="상호 · 회사명" required>
+        <span class="field__error">업체명(사업자명)을 입력해 주세요.</span>
       </div>
       <div class="field">
-        <label for="modal-rep">대표자 명 <span class="field__hint">선택 · 성함</span></label>
-        <input class="input" id="modal-rep" name="repName" type="text" autocomplete="name" data-entry="990437919" placeholder="홍길동">
+        <label for="modal-rep">대표자 명 <span class="field__req">*</span></label>
+        <input class="input" id="modal-rep" name="repName" type="text" autocomplete="name" data-entry="990437919" placeholder="홍길동" required>
+        <span class="field__error">대표자 성함을 입력해 주세요.</span>
       </div>
     </div>
     <div class="form__row form__row--2">
