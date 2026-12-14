@@ -490,6 +490,11 @@
     return f.bisangjuScriptUrl && f.bisangjuScriptUrl.trim() ? f.bisangjuScriptUrl.trim() : "";
   }
 
+  function inquiryScript() {
+    var f = CFG.form || {};
+    return f.inquiryScriptUrl && f.inquiryScriptUrl.trim() ? f.inquiryScriptUrl.trim() : "";
+  }
+
   function resetForm(form) {
     if (!form) return;
     form.reset();
@@ -811,20 +816,52 @@
     return fd;
   }
 
+  /* --- (1) 입주·공간·일반 문의 → Apps Script 웹앱(구글 시트) 또는 구글 폼 --- */
+  function buildInquiryPayload(form) {
+    var message = val(form, "message");
+    return {
+      type: "입주상담",
+      inquiryType: val(form, "inquiryType") || "일반 문의",
+      bizName: val(form, "bizName"),
+      repName: val(form, "repName"),
+      phone: val(form, "phone"),
+      email: val(form, "email"),
+      spaces: multiVal(form, "spaceType"),
+      bizCategory: multiVal(form, "uptae").concat(multiVal(form, "upjong")),
+      moveInDate: val(form, "moveInDate"),
+      visitDate: val(form, "consultDate"),
+      visitTime: val(form, "consultTime"),
+      priorities: multiVal(form, "facility"),
+      message: (message ? message + "\n" : "") + "[개인정보 수집·이용 동의] 예",
+      page: location.href,
+      sentAt: new Date().toISOString()
+    };
+  }
+
   function submitInquiry(form) {
     var btn = $('button[type="submit"]', form);
     var status = $(".form__status", form);
-    var fd = buildGoogleBody(form);
+    var script = inquiryScript();
+    var fd = script ? null : buildGoogleBody(form);
 
     if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = "전송 중…"; }
     if (status) { status.textContent = ""; status.className = "form__status"; }
 
-    fetch(inquiryAction(), {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
-      body: fd.toString()
-    })
+    var req = script
+      ? fetch(script, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(buildInquiryPayload(form))
+        })
+      : fetch(inquiryAction(), {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+          body: fd.toString()
+        });
+
+    req
       .then(function () {
         showSuccess(form, {
           name: val(form, "repName"),

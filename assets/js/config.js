@@ -79,6 +79,12 @@ window.DYWORKS_CONFIG = {
        · 다른 폼으로 바꾸려면 그 폼의 "formResponse" 주소를 아래에 넣으세요.
        · 고객은 구글 로그인 없이 전송됩니다.
        ------------------------------------------------------------------- */
+    /* ★ 지금은 아래 Apps Script 웹앱(구글 시트)으로 접수됩니다.
+       · 메일·시트에서 한곳으로 모아 보려면 이 주소를 그대로 두세요.
+       · 비워 두면 아래 inquiryFormUrl(구글 폼)로 전송됩니다. */
+    inquiryScriptUrl: "https://script.google.com/macros/s/AKfycby0s8hWKzHzrZHFsL-aJHNHObcEZdAwYfxYjlyNfY9qfI0n36IQY_tfkQ7L1o1hh1YpLg/exec",
+
+    // 구글 폼 주소 (inquiryScriptUrl 이 비어 있을 때만 쓰입니다)
     inquiryFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSergCQiXEnF8oPNjiB131nVs6AyO0hogSjugX_1P6V6bQucxg/formResponse",
 
     /* -------------------------------------------------------------------
@@ -91,7 +97,7 @@ window.DYWORKS_CONFIG = {
        · bisangjuToken 은 비워 두셔도 되고, 스크립트에 같은 값을 넣으면
          주소를 아는 사람 외의 장난성 전송을 막을 수 있습니다.
        ------------------------------------------------------------------- */
-    bisangjuScriptUrl: "",
+    bisangjuScriptUrl: "https://script.google.com/macros/s/AKfycby0s8hWKzHzrZHFsL-aJHNHObcEZdAwYfxYjlyNfY9qfI0n36IQY_tfkQ7L1o1hh1YpLg/exec",
     bisangjuToken: "",
 
     provider: "",              // "web3forms" 또는 "formspree" (가맹 문의 등 그 밖의 폼)
